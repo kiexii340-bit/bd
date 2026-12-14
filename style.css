@@ -1,0 +1,490 @@
+
+/* GENERAL SETTINGS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        135deg,
+        #170d35,
+        #44205e,
+        #8e3d79,
+        #251044
+    );
+
+    background-size: 300% 300%;
+    animation: backgroundMove 10s ease infinite;
+}
+
+/* BACKGROUND ANIMATION */
+@keyframes backgroundMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* STARS */
+.stars {
+    position: fixed;
+    top: 8%;
+    width: 100%;
+    text-align: center;
+    color: #ffe6a7;
+    font-size: 25px;
+    letter-spacing: 15px;
+    animation: twinkle 2s infinite alternate;
+    pointer-events: none;
+}
+
+/* CONFETTI */
+.confetti {
+    position: fixed;
+    top: 15%;
+    width: 100%;
+    text-align: center;
+    font-size: 25px;
+    letter-spacing: 20px;
+    animation: confettiFloat 4s infinite ease-in-out;
+    pointer-events: none;
+}
+
+/* FIREWORKS */
+.firework {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: explode 2.5s infinite;
+    pointer-events: none;
+}
+
+.firework::before {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+
+    background: #fff2a6;
+
+    box-shadow:
+        0 -45px #ffb6d9,
+        32px -32px #fff2a6,
+        45px 0 #ff8fbd,
+        32px 32px #ffffff,
+        0 45px #ffb6d9,
+        -32px 32px #fff2a6,
+        -45px 0 #ff8fbd,
+        -32px -32px #ffffff,
+        0 -65px #ffffff,
+        65px 0 #ffb6d9,
+        0 65px #fff2a6,
+        -65px 0 #ffffff;
+}
+
+.firework-one {
+    top: 25%;
+    left: 15%;
+}
+
+.firework-two {
+    top: 35%;
+    right: 15%;
+    animation-delay: 1s;
+}
+
+.firework-three {
+    bottom: 15%;
+    left: 50%;
+    animation-delay: 1.7s;
+}
+
+@keyframes explode {
+    0% {
+        transform: scale(0.2);
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    70% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0.2);
+        opacity: 0;
+    }
+}
+
+/* FLOATING CONFETTI */
+@keyframes confettiFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(25px);
+    }
+}
+
+/* TWINKLING STARS */
+@keyframes twinkle {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+/* MAIN CONTAINER */
+.scene {
+    position: relative;
+    width: 100%;
+    padding: 30px 20px;
+    text-align: center;
+    z-index: 2;
+}
+
+/* HIDE CHECKBOX */
+#open {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ENVELOPE */
+.envelope {
+    position: relative;
+    display: block;
+    width: 260px;
+    height: 175px;
+    margin: 60px auto 25px;
+
+    background: #f6b8d0;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.3),
+        0 0 25px rgba(255,182,217,0.4);
+
+    perspective: 800px;
+    transition: opacity 1s, transform 1s;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #f4a8c8;
+    border-radius: 8px;
+}
+
+/* LETTER */
+.letter {
+    position: absolute;
+    width: 85%;
+    height: 140px;
+    top: 10px;
+    left: 7.5%;
+
+    background: #fffafc;
+    border-radius: 8px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    color: #b44b87;
+    font-size: 13px;
+
+    transition: transform 1.5s ease;
+}
+
+.letter span {
+    font-size: 35px;
+}
+
+/* ENVELOPE FRONT */
+.envelope-front {
+    position: absolute;
+    inset: 0;
+
+    background: #f8c4d9;
+
+    clip-path: polygon(
+        0 100%,
+        0 0,
+        50% 65%,
+        100% 0,
+        100% 100%
+    );
+
+    border-radius: 8px;
+}
+
+/* ENVELOPE FLAP */
+.flap {
+    position: absolute;
+    inset: 0;
+
+    background: #e98bb5;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 65%
+    );
+
+    transform-origin: top;
+    transition: transform 1s ease;
+    z-index: 3;
+}
+
+/* HEART SEAL */
+.seal {
+    position: absolute;
+    top: 62px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+    background: #c94d83;
+    color: white;
+    font-size: 20px;
+
+    z-index: 4;
+    transition: opacity 0.5s;
+}
+
+/* CLICK INSTRUCTION */
+.click-text {
+    color: #ffe4f1;
+    font-size: 15px;
+    letter-spacing: 1px;
+    animation: pulse 1.5s infinite;
+}
+
+/* ENVELOPE OPENING */
+#open:checked ~ .envelope .flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+#open:checked ~ .envelope .letter {
+    transform: translateY(-145px);
+}
+
+#open:checked ~ .envelope .seal {
+    opacity: 0;
+}
+
+#open:checked ~ .envelope {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.8);
+    pointer-events: none;
+    animation: envelopeDisappear 1s 1.4s forwards;
+}
+
+#open:checked ~ .click-text {
+    animation: disappear 0.5s forwards;
+}
+
+/* ENVELOPE DISAPPEARS */
+@keyframes envelopeDisappear {
+    to {
+        height: 0;
+        margin-top: 0;
+        margin-bottom: 0;
+        visibility: hidden;
+    }
+}
+
+@keyframes disappear {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* BIRTHDAY CARD */
+.birthday-card {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 40px 35px;
+
+    background: rgba(255,255,255,0.97);
+
+    border: 2px solid #ffd6e7;
+    border-radius: 30px;
+
+    box-shadow:
+        0 0 20px rgba(255,182,217,0.5),
+        0 0 50px rgba(255,182,217,0.2);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(40px) scale(0.8);
+}
+
+/* CARD REVEAL */
+#open:checked ~ .birthday-card {
+    animation: revealCard 1.2s 2s ease forwards;
+}
+
+@keyframes revealCard {
+    to {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* CARD DECORATIONS */
+.top-decoration {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.bottom-decoration {
+    font-size: 22px;
+    margin-top: 25px;
+}
+
+/* HEADINGS */
+h1 {
+    color: #a04483;
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+h2 {
+    color: #d47aab;
+    font-size: 21px;
+    font-weight: normal;
+}
+
+/* BIRTHDAY CAKE */
+.cake {
+    font-size: 95px;
+    margin: 20px 0;
+    animation: bounce 2s infinite;
+}
+
+/* DIVIDER */
+.divider {
+    color: #e8a5c4;
+    font-size: 15px;
+    margin: 20px 0;
+}
+
+/* BIRTHDAY MESSAGE */
+.message {
+    color: #68566b;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+h3 {
+    color: #b44b87;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+/* SIGNATURE */
+.signature {
+    color: #a18a9c;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.signature strong {
+    color: #b44b87;
+    font-size: 17px;
+}
+
+/* BOTTOM MESSAGE */
+.bottom-text {
+    color: #ffe1f1;
+    font-size: 13px;
+    margin-top: 20px;
+    letter-spacing: 1px;
+    opacity: 0;
+}
+
+#open:checked ~ .bottom-text {
+    animation: revealCard 1s 2.3s forwards;
+}
+
+/* CAKE BOUNCE */
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* PULSE ANIMATION */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 500px) {
+
+    .birthday-card {
+        padding: 35px 20px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    .message {
+        font-size: 15px;
+    }
+
+    .firework-one {
+        left: 5%;
+    }
+
+    .firework-two {
+        right: 5%;
+    }
+
+    .envelope {
+        width: 230px;
+        height: 155px;
+    }
+}
